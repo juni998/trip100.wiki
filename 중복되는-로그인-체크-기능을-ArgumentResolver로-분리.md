@@ -8,6 +8,8 @@
 
 김영한님의 MVC1, MVC2 강의를 듣고 ArgumentResolver를 적용하면 분리해낼 수 있다는 것이 기억나 강의를 다시 듣고 검색을 통해 ArgumentResolver를 적용했습니다. 
 
+<br>
+
 ## ArgumentResolver 란
 - 정확히는, HandlerMethodArgumentResolver 라고 불립니다
 - HandlerMethodArgumentResolver 는 스프링 3.1에서 추가된 Interface 입니다.
