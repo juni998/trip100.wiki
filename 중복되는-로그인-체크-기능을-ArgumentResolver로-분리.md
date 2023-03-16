@@ -109,9 +109,53 @@ public class LoginUserArgumentResolver implements HandlerMethodArgumentResolver 
 
 ### 4) Controller에서 파라미터 적용
 
+```
+@GetMapping("/")
+    public String index(Model model, @LoginUser SessionUser user) {
+        if (user != null) {
+            model.addAttribute("userName", user.getName());
+        }
+        return "index";
+    }
+```
+
 <br>
 
 ## 테스트
+```java
+@Test
+    @WithMockUser
+    void ArgumentResolver_테스트() throws Exception {
+        User user = User.builder()
+                .name("이름")
+                .email("aaa@gmail.com")
+                .role(Role.USER)
+                .address(new Address("서울", "은평구", "123-123"))
+                .build();
+        SessionUser loginUser = SessionUser.builder()
+                .user(user)
+                .build();
+
+        mvc.perform(get("/")
+                        .contentType(APPLICATION_JSON)
+                        .sessionAttr("user", loginUser))
+                .andExpect(status().isOk())
+                .andDo(print());
+    }
+
+```
+
+#### 인증(로그인) 성공 케이스  
+<img width="427" alt="로그인성공" src="https://user-images.githubusercontent.com/103838236/225537901-0e83adb4-eead-47a9-be42-4470d11f5e46.png">
+
+- 로그아웃 기능이 활성화 된다
+
+<br>
+
+#### 인증(로그인) 실패 케이스
+<img width="611" alt="로그인x" src="https://user-images.githubusercontent.com/103838236/225537988-ea422480-2b52-4d0d-873f-51c7589e62b6.png">
+
+- 로그인 기능이 활성화 된다
 
 
 
