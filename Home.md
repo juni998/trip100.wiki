@@ -8,7 +8,3 @@
 ### Use-Case
 - [Use-Case](https://github.com/juni998/trip100/wiki/Use-Case)
 
-<br>
-
-### DB ERD
-- 
