@@ -109,7 +109,7 @@ public class LoginUserArgumentResolver implements HandlerMethodArgumentResolver 
 
 ### 4) Controller에서 파라미터 적용
 
-```
+```java
 @GetMapping("/")
     public String index(Model model, @LoginUser SessionUser user) {
         if (user != null) {
@@ -123,7 +123,7 @@ public class LoginUserArgumentResolver implements HandlerMethodArgumentResolver 
 
 ## 테스트
 ```java
-@Test
+    @Test
     @WithMockUser
     void ArgumentResolver_테스트() throws Exception {
         User user = User.builder()
